@@ -58,3 +58,17 @@ mini-swe-agent/
 # Nix
 .direnv/
 result
+
+# Credentials and Secrets
+token.json
+tools/token.json
+gemini_oauth.json
+*.pem
+
+# Python Environment
+venv/
+
+# OS Files
+.DS_Store
+
+temp_repos/

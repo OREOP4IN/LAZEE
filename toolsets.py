@@ -217,6 +217,14 @@ TOOLSETS = {
         "tools": ["mixture_of_agents"],
         "includes": ["web", "vision", "image_gen"]
     },
+
+    # Productivity set
+    
+    "productivity": {
+        "description": "Tools for managing schedules and tasks",
+        "tools": ["gcal_add_event"],
+        "includes": []
+    },
     
     # ==========================================================================
     # Full Hermes toolsets (CLI + messaging platforms)
