@@ -1,3 +1,51 @@
+# LAZEE
+
+LAZEE is my extension of **[Hermes Agent](https://github.com/NousResearch/hermes-agent)**, the open-source AI agent by **[Nous Research](https://nousresearch.com)**. Hermes Agent is their work, released under the MIT License. I added tools that connect it to Google Workspace and to my own code repositories.
+
+This copy is based on upstream commit `89c812d` (5 April 2026).
+
+## What I added
+
+| Tool | What it does | Code |
+|---|---|---|
+| `gcal_manager` | List, create and delete Google Calendar events | [`tools/gcal_tool.py`](tools/gcal_tool.py) |
+| `read_gdoc` | Read the text of a Google Doc | [`tools/presentation_tool.py`](tools/presentation_tool.py) |
+| `create_gslides` | Create a Google Slides deck with titles and bullets | [`tools/presentation_tool.py`](tools/presentation_tool.py) |
+| `search_codebase` | Semantic search over indexed repositories, using ChromaDB | [`tools/repo_rag_tool.py`](tools/repo_rag_tool.py) |
+
+Supporting scripts: [`auth_setup.py`](auth_setup.py) runs the Google sign-in, [`index_repo.py`](index_repo.py) clones and indexes repositories, and [`reset_hermes.sh`](reset_hermes.sh) **deletes local Hermes sessions and state**, then restarts the gateway.
+
+## Set up the added tools
+
+1. Clone this repository and install it from source:
+
+   ```bash
+   git clone https://github.com/OREOP4IN/LAZEE.git
+   cd LAZEE
+   uv venv venv --python 3.11
+   source venv/bin/activate
+   uv pip install -e ".[all]"
+   uv pip install google-api-python-client google-auth-oauthlib chromadb GitPython
+   ```
+
+2. Create your own OAuth desktop client in Google Cloud and save it as `credentials.json` in the repository root. Never commit this file.
+3. Sign in, then move the token to where the tools look for it:
+
+   ```bash
+   python auth_setup.py
+   mv token.json tools/token.json
+   ```
+
+4. Edit the `REPOS` list in `index_repo.py`, then run `python index_repo.py`. Start Hermes from the repository root so that it finds `./repo_db`.
+
+The calendar tool is in the `productivity` toolset, so turn that toolset on to use it.
+
+---
+
+Everything below is the original Hermes Agent README by Nous Research. Its quick-install command installs upstream Hermes, without the tools above.
+
+---
+
 <p align="center">
   <img src="assets/banner.png" alt="Hermes Agent" width="100%">
 </p>

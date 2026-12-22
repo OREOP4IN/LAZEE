@@ -222,7 +222,7 @@ TOOLSETS = {
     
     "productivity": {
         "description": "Tools for managing schedules and tasks",
-        "tools": ["gcal_add_event"],
+        "tools": ["gcal_manager"],
         "includes": []
     },
     
